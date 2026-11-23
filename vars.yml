@@ -9,10 +9,13 @@ homebrew_packages:
   - google-chrome
   - discord
   - visual-studio-code
+  - inkscape
+  - blender
 
 mas_installed_apps:
   - { id: "571213070", name: "DaVinci Resolve" }
-  - { id: 425264550, name: "Blackmagic Disk Speed Test (3.0)" }
+  - { id: "425264550", name: "Blackmagic Disk Speed Test (3.0)" }
+  - { id: "1538878817", name: "UTM Virtual Machines" }
 
 homebrew_installed_packages:
   - nmap
@@ -32,6 +35,8 @@ homebrew_cask_apps:
   - discord
   - brave-browser
   - raspberry-pi-imager
+  - inkscape
+  - blender
 
 configure_dock: false
 dockitems_remove:
@@ -43,6 +48,7 @@ dockitems_remove:
   - Contacts
   - Freeform
   - Music
+  - Games
 dockitems_persist:
   - name: Messages
     path: "/Applications/Messages.app/"
@@ -62,18 +68,21 @@ dockitems_persist:
   - name: Visual Studio Code
     path: "/Applications/Visual Studio Code.app/"
     pos: 6
+  - name: UTM
+    path: "/Applications/UTM.app/"
+    pos: 7
   - name: Blackmagic Disk Speed Test
     path: "/applications/Blackmagic Disk Speed Test.app/"
-    pos: 7
+    pos: 8
   - name: davinci resolve
     path: "/applications/davinci resolve.app/"
-    pos: 8
+    pos: 9
   - name: Obsidian
     path: "/Applications/Obsidian.app/"
-    pos: 9
+    pos: 10
   - name: Discord
     path: "/Applications/Discord.app/"
-    pos: 10
+    pos: 11
   - name: Raspberry Pi Imager
     path: "/Applications/Raspberry Pi Imager.app"
-    pos: 11
+    pos: 12
