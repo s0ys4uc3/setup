@@ -1,0 +1,3 @@
+[submodule "files"]
+	path = files
+	url = git@github.com:s0ys4uc3/.dotfiles.git

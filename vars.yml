@@ -86,3 +86,30 @@ dockitems_persist:
   - name: Raspberry Pi Imager
     path: "/Applications/Raspberry Pi Imager.app"
     pos: 12
+
+dnf_extra_repo:
+  - name: brave-browser
+    description: Brave Browser
+    baseurl: https://brave-browser-rpm-release.s3.brave.com/$basearch
+    gpgkey: https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+
+dnf_apps_to_install_extra_repo:
+  - brave-browser
+dnf_apps_to_install:
+  - flatpak
+  - virt-manager
+  - qemu-kvm
+  - libvirt
+  - clamav
+  - clamav-freshclam
+  - aide
+  - vim
+  - htop
+  - ncdu
+  - duf
+
+flathub_apps_to_install:
+  - com.discordapp.Discord
+
+dnf_rpm_fusion_apps_to_install:
+  - steam

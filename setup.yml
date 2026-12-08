@@ -28,7 +28,79 @@
                 mode: 0644
               become: false
               loop: "{{ dotfile_list }}"
+    - name: Custom block Fedora/dnf based distro
+      become: true
+      when:
+        - ansible_facts['pkg_mgr'] in ['dnf', 'dnf5']
+        - ansible_facts['distribution'] == 'Fedora'
+      block:
+        - name: Install distribution GPG keys
+          become: true
+          ansible.builtin.dnf:
+            name: distribution-gpg-keys
+            state: present
 
+        - name: Import RPM Fusion GPG keys
+          become: true
+          ansible.builtin.rpm_key:
+            state: present
+            key: "{{ item }}"
+          loop:
+            - "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-{{ ansible_facts['distribution_major_version'] }}"
+            - "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-nonfree-fedora-{{ ansible_facts['distribution_major_version'] }}"
+
+        - name: Set RPM Fusion
+          become: true
+          ansible.builtin.dnf:
+            name:
+              - "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+              - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+            state: present
+
+        - name: Add and enable the system-wide Flathub repository
+          community.general.flatpak_remote:
+            name: flathub
+            state: present
+            enabled: true
+            flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
+            method: system
+
+        - name: Aggiungi il repository RPM ufficiale di Brave
+          ansible.builtin.yum_repository:
+            name: "{{ item.name }}"
+            description: "{{ item.description }}"
+            baseurl: "{{ item.baseurl }}"
+            gpgcheck: true
+            gpgkey: "{{ item.gpgkey }}"
+            enabled: true
+          loop: "{{ dnf_extra_repo }}"
+          become: true
+
+        - name: Importa la chiave GPG di Brave
+          ansible.builtin.rpm_key:
+            state: present
+            key: "{{ item.gpgkey }}"
+          loop: "{{ dnf_extra_repo }}"
+          become: true
+
+        - name: Install packages from separate lists
+          ansible.builtin.dnf:
+            name: "{{ item }}"
+            state: present
+            update_cache: true
+          loop:
+            - "{{ dnf_apps_to_install }}"
+            - "{{ dnf_apps_to_install_extra_repo }}"
+            - "{{ dnf_rpm_fusion_apps_to_install }}"
+
+        - name: Installa applicazioni da Flathub
+          community.general.flatpak:
+            name: "{{ item }}"
+            state: present
+            remote: flathub
+            method: system
+          become: true
+          loop: "{{ flathub_apps_to_install }}"
     - name: Setup for MacOSX with apple silicon chip
       when: ansible_distribution == "MacOSX" and ansible_architecture == "arm64"
       block:
