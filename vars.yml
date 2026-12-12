@@ -92,9 +92,14 @@ dnf_extra_repo:
     description: Brave Browser
     baseurl: https://brave-browser-rpm-release.s3.brave.com/$basearch
     gpgkey: https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+  - name: vscode
+    description: Visual Studio Code
+    baseurl: https://packages.microsoft.com/yumrepos/vscode
+    gpgkey: https://packages.microsoft.com/keys/microsoft.asc
 
 dnf_apps_to_install_extra_repo:
   - brave-browser
+  - code
 dnf_apps_to_install:
   - flatpak
   - virt-manager
@@ -107,9 +112,12 @@ dnf_apps_to_install:
   - htop
   - ncdu
   - duf
+  - candy-icon-theme.noarch
+  - inkscape
 
 flathub_apps_to_install:
   - com.discordapp.Discord
+  - md.obsidian.Obsidian
 
 dnf_rpm_fusion_apps_to_install:
   - steam
