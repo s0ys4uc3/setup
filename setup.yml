@@ -65,7 +65,7 @@
             flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
             method: system
 
-        - name: Aggiungi il repository RPM ufficiale di Brave
+        - name: Aggiungi repositories extra
           ansible.builtin.yum_repository:
             name: "{{ item.name }}"
             description: "{{ item.description }}"
@@ -76,7 +76,7 @@
           loop: "{{ dnf_extra_repo }}"
           become: true
 
-        - name: Importa la chiave GPG di Brave
+        - name: Importa chiavi per repositories extra
           ansible.builtin.rpm_key:
             state: present
             key: "{{ item.gpgkey }}"
