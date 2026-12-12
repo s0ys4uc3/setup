@@ -25,7 +25,7 @@
                 src: "{{ dotfile_path }}/{{ item }}"
                 dest: "{{ home_path }}/{{ item }}"
                 state: link
-                mode: 0644
+                mode: "0644"
               become: false
               loop: "{{ dotfile_list }}"
     - name: Custom block Fedora/dnf based distro
@@ -156,4 +156,4 @@
             - name: Run finisher script
               changed_when: false
               ansible.builtin.command: "./files/.osx"
-    
+
