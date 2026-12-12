@@ -111,7 +111,7 @@
                 src: "{{ dotfile_path }}/{{ item }}"
                 dest: "{{ home_path }}/{{ item }}"
                 state: link
-                mode: 0644
+                mode: "0644"
                 force: true
               become: false
               loop: "{{ dotfile_list }}"
