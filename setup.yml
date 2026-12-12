@@ -129,8 +129,8 @@
 
             - name: Install mas and apps
               ansible.builtin.import_role:
-               name: geerlingguy.mac.mas
-               tasks_from: main.yml
+                name: geerlingguy.mac.mas
+                tasks_from: main.yml
 
             - name: Manage dock and apps
               tags:
@@ -156,4 +156,3 @@
             - name: Run finisher script
               changed_when: false
               ansible.builtin.command: "./files/.osx"
-
