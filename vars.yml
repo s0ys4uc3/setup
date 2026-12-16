@@ -114,6 +114,7 @@ dnf_apps_to_install:
   - duf
   - candy-icon-theme.noarch
   - inkscape
+  - podman
 
 flathub_apps_to_install:
   - com.discordapp.Discord
